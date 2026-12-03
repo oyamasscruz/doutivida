@@ -1,5 +1,7 @@
 import Whatsapp from "../assets/whatsapp.webp";
 import Instagram from "../assets/instagram.webp";
+import { EMPRESA } from "../config/site";
+import { OPEN_COOKIE_SETTINGS_EVENT } from "../lib/tracking";
 
 const DEV_LINK =
   "https://wa.me/5562992113288?text=" +
@@ -52,8 +54,29 @@ export default function Footer() {
           </a>
         </div>
 
+        <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+          <a
+            href="/privacidade"
+            className="text-slate-300 underline-offset-4 transition-colors hover:text-white hover:underline"
+          >
+            Política de Privacidade
+          </a>
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))
+            }
+            className="text-slate-300 underline-offset-4 transition-colors hover:text-white hover:underline"
+          >
+            Preferências de cookies
+          </button>
+        </div>
+
         <div className="mt-8 flex flex-col items-center gap-2 border-t border-white/10 pt-5 text-xs text-slate-400 md:flex-row md:justify-between">
-          <p>© {ano} DoutiVida. Todos os direitos reservados.</p>
+          <p>
+            © {ano} {EMPRESA.nome}. Todos os direitos reservados.
+            {EMPRESA.cnpj && <> CNPJ {EMPRESA.cnpj}.</>}
+          </p>
           <p>
             Desenvolvido por{" "}
             <a
