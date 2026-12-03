@@ -4,6 +4,7 @@ import HowToWork from "./components/HowToWork";
 import Services from "./components/Services";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
+import CookieBanner from "./components/CookieBanner";
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <Faq />
       </main>
       <Footer />
+      <CookieBanner />
     </>
   );
 }
