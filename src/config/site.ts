@@ -4,11 +4,11 @@ export const TRACKING = {
   /** Meta: Gerenciador de Eventos → ID do conjunto de dados (Pixel). Ex.: "123456789012345" */
   metaPixelId: "4191082467852987",
   /** Google Analytics 4: ID da métrica. Ex.: "G-ABC123XYZ" */
-  ga4Id: "",
+  ga4Id: "G-VYKQM9YY05",
   /** Google Ads: ID de conversão. Ex.: "AW-123456789" */
-  googleAdsId: "",
+  googleAdsId: "AW-18635222715",
   /** Google Ads: rótulo da conversão "Clique no WhatsApp". Ex.: "AbCdEfGh123" */
-  googleAdsConversionLabel: "",
+  googleAdsConversionLabel: "8EsuCKaCvswdELvd-7VF",
 };
 
 // Dados da empresa exibidos no rodapé e na política de privacidade.

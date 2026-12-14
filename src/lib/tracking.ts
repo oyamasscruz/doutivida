@@ -70,7 +70,7 @@ function loadGoogle() {
     ...deniedConsent(),
     ad_storage: "granted",
     ad_user_data: "granted",
-    ad_personalization: "granted",
+    ad_personalization: "denied", // saúde: sem remarketing/anúncios personalizados (política do Google)
     analytics_storage: "granted",
   });
   window.gtag("js", new Date());
