@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { Variante } from "../config/variante";
 
 import Logo from "../assets/logo.svg";
 import Whatsapp from "../assets/whatsapp.webp";
@@ -11,13 +12,15 @@ const navItems = [
   { label: "Perguntas Frequentes", href: "#faq" },
 ];
 
-export default function Header() {
+export default function Header({ variante = "site" }: { variante?: Variante }) {
+  const inicio = variante === "google" ? "/consulta-online" : "/";
+  const itens = navItems.map((i) => (i.label === "Home" ? { ...i, href: inicio } : i));
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className="relative z-50 bg-porcelain">
       <div className="flex items-center justify-between px-4 py-3 md:px-10 md:py-4">
-        <a href="/" aria-label="DoutiVida - Página inicial">
+        <a href={inicio} aria-label="DoutiVida - Página inicial">
           <img
             className="h-12 w-auto sm:h-14 md:h-20"
             src={Logo}
@@ -81,7 +84,7 @@ export default function Header() {
           `}
         >
           <ul className="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
-            {navItems.map((item, index) => (
+            {itens.map((item, index) => (
               <li
                 key={item.href}
                 className="list-none transition-all duration-300 ease-out md:opacity-100 md:translate-x-0"

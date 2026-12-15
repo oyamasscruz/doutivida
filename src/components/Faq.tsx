@@ -1,3 +1,36 @@
+import type { Variante } from "../config/variante";
+
+const PERGUNTAS_GOOGLE = [
+  {
+    pergunta: "Quanto custa a consulta?",
+    resposta:
+      "A consulta com clínico geral custa R$ 39,90, por videochamada ou por mensagem no WhatsApp.",
+  },
+  {
+    pergunta: "Quem faz o atendimento?",
+    resposta: "Médicos com CRM ativo, em consulta particular, sem precisar de plano de saúde.",
+  },
+  {
+    pergunta: "Como funciona o pagamento?",
+    resposta: "O pagamento é feito antes da consulta, de forma simples e segura. Nossa equipe envia as instruções pelo WhatsApp.",
+  },
+  {
+    pergunta: "Quanto tempo demora para ser atendido?",
+    resposta:
+      "Em média de 15 a 30 minutos após a confirmação do pagamento, podendo variar de acordo com o fluxo de consultas.",
+  },
+  {
+    pergunta: "Preciso baixar algum aplicativo?",
+    resposta:
+      "Não. O atendimento por mensagem é pelo WhatsApp e a videochamada abre por um link no navegador.",
+  },
+  {
+    pergunta: "A consulta online substitui o pronto-socorro?",
+    resposta:
+      "Não. Em caso de emergência, como dor no peito, falta de ar ou desmaio, procure o pronto-socorro mais próximo ou ligue 192 (SAMU).",
+  },
+];
+
 const perguntas = [
   {
     pergunta: "O atestado tem validade?",
@@ -25,7 +58,8 @@ const perguntas = [
   },
 ];
 
-export default function Faq() {
+export default function Faq({ variante = "site" }: { variante?: Variante }) {
+  const lista = variante === "google" ? PERGUNTAS_GOOGLE : perguntas;
   return (
     <section id="faq" className="bg-white px-5 py-16 md:px-10 md:py-24">
       <div className="mx-auto max-w-3xl">
@@ -40,7 +74,7 @@ export default function Faq() {
         </div>
 
         <div className="divide-y divide-slate-200 border-y border-slate-200">
-          {perguntas.map((item, index) => (
+          {lista.map((item, index) => (
             <details
               key={item.pergunta}
               name="faq"

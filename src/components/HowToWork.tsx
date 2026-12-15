@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { Variante } from "../config/variante";
 
 const etapas = [
   {
@@ -35,6 +36,22 @@ const etapas = [
     icone: "document",
   },
 ];
+
+const ETAPAS_GOOGLE = etapas.map((etapa) => {
+  if (etapa.numero === "03")
+    return {
+      ...etapa,
+      descricao: "Conclua o pagamento de forma simples e segura, antes da consulta.",
+    };
+  if (etapa.numero === "05")
+    return {
+      ...etapa,
+      titulo: "Acompanhamento",
+      descricao:
+        "Receba as orientações do médico e, se for o caso, os documentos da consulta no seu e-mail.",
+    };
+  return etapa;
+});
 
 type IconeEtapaProps = {
   nome: string;
@@ -96,10 +113,11 @@ function IconeEtapa({ nome }: IconeEtapaProps) {
   }
 }
 
-export default function HowToWork() {
+export default function HowToWork({ variante = "site" }: { variante?: Variante }) {
+  const lista = variante === "google" ? ETAPAS_GOOGLE : etapas;
   const listaRef = useRef<HTMLOListElement>(null);
   const [visiveis, setVisiveis] = useState<boolean[]>(() =>
-    etapas.map(() => false),
+    lista.map(() => false),
   );
 
   useEffect(() => {
@@ -180,7 +198,7 @@ export default function HowToWork() {
             />
 
             <ol ref={listaRef} className="relative space-y-7 md:space-y-9">
-              {etapas.map((etapa, index) => (
+              {lista.map((etapa, index) => (
                 <li
                   key={etapa.numero}
                   data-index={index}

@@ -5,9 +5,20 @@ const WHATSAPP_LINK =
   "https://wa.me/5562992548400?text=" +
   encodeURIComponent("Quero agendar uma consulta");
 
-const destaques = ["Médicos com CRM", "Receita digital", "Atestado"];
+import type { Variante } from "../config/variante";
 
-export default function Hero() {
+const DESTAQUES: Record<Variante, string[]> = {
+  site: ["Médicos com CRM", "Receita digital", "Atestado"],
+  google: ["Médicos com CRM", "Clínico geral", "Vídeo ou chat"],
+};
+
+const SUBTITULO: Record<Variante, string> = {
+  site: "Atendimento rápido e humanizado para você e sua família. Receba receita digital e atestado médico direto no seu WhatsApp.",
+  google: "Atendimento rápido e humanizado com clínico geral, por vídeo ou chat, para você e sua família. Agende pelo WhatsApp, sem baixar aplicativo.",
+};
+
+export default function Hero({ variante = "site" }: { variante?: Variante }) {
+  const destaques = DESTAQUES[variante];
   return (
     <section className="relative isolate flex min-h-[max(640px,calc(100svh-72px))] flex-col overflow-hidden md:block md:min-h-0">
       <img
@@ -46,8 +57,7 @@ export default function Hero() {
         </svg>
 
         <p className="mt-6 hidden animate-fade-up text-base leading-relaxed text-slate-600 [animation-delay:300ms] md:block">
-          Atendimento rápido e humanizado para você e sua família. Receba
-          receita digital e atestado médico direto no seu WhatsApp.
+          {SUBTITULO[variante]}
         </p>
 
         <div className="mt-auto md:mt-8">

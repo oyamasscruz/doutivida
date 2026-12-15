@@ -1,3 +1,5 @@
+import type { Variante } from "../config/variante";
+
 const WHATSAPP = "https://wa.me/5562992548400?text=";
 
 const servicos = [
@@ -74,7 +76,16 @@ function IconeCheck() {
   );
 }
 
-export default function Services() {
+export default function Services({ variante = "site" }: { variante?: Variante }) {
+  const lista =
+    variante === "google"
+      ? servicos.map((s) => ({
+          ...s,
+          beneficios: s.beneficios.map((b) =>
+            b === "Receita e atestado digitais" ? "Sem precisar baixar aplicativo" : b,
+          ),
+        }))
+      : servicos;
   return (
     <section
       id="servicos"
@@ -97,7 +108,7 @@ export default function Services() {
         </div>
 
         <ul className="mx-auto grid max-w-3xl gap-5 md:grid-cols-2 md:gap-6">
-          {servicos.map((servico) => {
+          {lista.map((servico) => {
             const cor = servico.destaque
               ? "text-doutivida-blue-support"
               : "text-emerald-700";
